@@ -1,0 +1,32 @@
+
+
+<div class="join flex justify-center">
+
+
+  @for (page of getPageList(); track page) {
+    <button
+      class="join-item btn btn-square"
+      [class.btn-primary]="page === activePage()"
+      [routerLink]="[]"
+      [queryParams]="{ page: page }"
+      (click)="activePage.set(page)"
+    >{{ page }}</button>
+  } @empty {
+    <button
+      class="join-item btn btn-square"
+      disabled>No hay páginas
+    </button>
+  }
+
+
+</div>
+
+<!--
+Si no ponemos el routerLink no podemos usar el queryParams
+
+  [routerLink]="[]": Mantiene la ruta actual, solo cambia los parámetros de consulta (query params).
+
+  [queryParams]="{ page: page }": Cambia el parámetro page en la URL al número de página correspondiente cuando se hace clic.
+-->
+
+
